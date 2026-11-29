@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>NOIR — Music Releases</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090909;
+      --panel: #111;
+      --panel-2: #171717;
+      --line: #292929;
+      --muted: #929292;
+      --text: #f4f4f1;
+      --accent: #d6ff4f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 28px 0; border-bottom: 1px solid var(--line);
+    }
+    .brand { font-size: 15px; letter-spacing: .24em; font-weight: 800; }
+    .brand span { color: var(--accent); }
+    .top-note { color: var(--muted); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+    .hero { padding: 68px 0 42px; }
+    .eyebrow { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    h1 { font-size: clamp(42px, 7vw, 78px); line-height: .98; letter-spacing: -.065em; margin: 16px 0; max-width: 760px; }
+    .hero p { color: var(--muted); max-width: 540px; line-height: 1.65; font-size: 15px; }
+    .artist-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 18px 0 72px; }
+    .artist {
+      background: linear-gradient(145deg, #151515, #0e0e0e); border: 1px solid var(--line);
+      border-radius: 16px; padding: 22px; min-height: 330px; display: flex; flex-direction: column;
+    }
+    .artist-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .artist-number { color: #626262; font-size: 11px; letter-spacing: .15em; }
+    .dot { width: 7px; height: 7px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 14px #d6ff4f66; }
+    .artist h2 { font-size: 24px; letter-spacing: -.04em; margin: 28px 0 5px; }
+    .style { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .12em; }
+    .track-list { margin: 24px 0 20px; display: grid; gap: 9px; }
+    .empty { color: #686868; font-size: 13px; padding: 14px 0; border-top: 1px solid var(--line); }
+    .track {
+      display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 10px;
+      background: #1a1a1a; border: 1px solid #252525; border-radius: 10px; padding: 10px;
+    }
+    .play {
+      width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--accent);
+      color: #101010; cursor: pointer; font-size: 12px; font-weight: 900;
+    }
+    .track-name { font-size: 13px; font-weight: 650; overflow-wrap: anywhere; }
+    .track-meta { color: var(--muted); font-size: 10px; margin-top: 4px; }
+    .remove { border: 0; background: transparent; color: #777; cursor: pointer; font-size: 18px; padding: 4px; }
+    .remove:hover { color: #fff; }
+    .add-btn {
+      margin-top: auto; width: 100%; padding: 13px; border: 1px dashed #4a4a4a; border-radius: 10px;
+      background: transparent; color: #ddd; cursor: pointer; font: inherit; font-size: 12px;
+      transition: .2s ease;
+    }
+    .add-btn:hover { border-color: var(--accent); color: var(--accent); background: #d6ff4f08; }
+    .add-btn span { color: var(--accent); font-size: 17px; vertical-align: -1px; margin-right: 7px; }
+    footer { border-top: 1px solid var(--line); padding: 22px 0 35px; display: flex; justify-content: space-between; gap: 16px; color: #666; font-size: 11px; }
+    .player-bar {
+      position: sticky; bottom: 0; z-index: 5; background: #151515ee; backdrop-filter: blur(18px);
+      border-top: 1px solid #303030; padding: 13px 0;
+    }
+    .player-inner { display: flex; align-items: center; gap: 16px; }
+    .now { min-width: 180px; flex: 1; }
+    .now small { color: var(--muted); display: block; font-size: 10px; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 4px; }
+    .now strong { font-size: 13px; font-weight: 650; }
+    audio { height: 34px; width: min(520px, 58%); }
+    .upload-hint { color: #777; font-size: 10px; text-align: right; min-width: 130px; }
+    input[type=file] { display: none; }
+    @media (max-width: 760px) {
+      .artist-grid { grid-template-columns: 1fr; }
+      .artist { min-height: 280px; }
+      .hero { padding-top: 48px; }
+      .player-inner { flex-wrap: wrap; gap: 8px 14px; }
+      .now { min-width: 0; flex-basis: calc(100% - 10px); }
+      audio { width: 100%; }
+      .upload-hint { display: none; }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <div class="brand">N<span>Ø</span>IR / AUDIO</div>
+    <div class="top-note">Independent sounds · New releases</div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">The music archive</div>
+      <h1>Drei Welten.<br>Dein Sound.</h1>
+      <p>Neue Tracks, direkt aus dem Studio. Wähle einen Artist, entdecke die Releases und hör sie direkt hier im Player.</p>
+    </section>
+
+    <section class="artist-grid" id="artistGrid" aria-label="Künstler und Releases"></section>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="year"></span> NØIR AUDIO</span>
+    <span>Made for the love of sound.</span>
+  </footer>
+
+  <div class="player-bar">
+    <div class="wrap player-inner">
+      <div class="now"><small>Now playing</small><strong id="nowPlaying">Noch kein Track ausgewählt</strong></div>
+      <audio id="audioPlayer" controls preload="metadata"></audio>
+      <div class="upload-hint">MP3 · Lokal gespeichert</div>
+    </div>
+  </div>
+
+  <script>
+    // Passe hier Künstlernamen und Musikstile an.
+    const artists = [
+      { id: "artist1", name: "ARTIST ONE", style: "Electronic / House" },
+      { id: "artist2", name: "ARTIST TWO", style: "Ambient / Experimental" },
+      { id: "artist3", name: "ARTIST THREE", style: "Hip-Hop / Beats" }
+    ];
+
+    const DB_NAME = "noir-music-archive";
+    const STORE = "tracks";
+    let db;
+    let activeUrl = null;
+
+    const grid = document.getElementById("artistGrid");
+    const player = document.getElementById("audioPlayer");
+    const nowPlaying = document.getElementById("nowPlaying");
+
+    function openDatabase() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open(DB_NAME, 1);
+        request.onupgradeneeded = () => {
+          const database = request.result;
+          if (!database.objectStoreNames.contains(STORE)) {
+            const store = database.createObjectStore(STORE, { keyPath: "id", autoIncrement: true });
+            store.createIndex("artistId", "artistId", { unique: false });
+          }
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    function transaction(mode = "readonly") {
+      return db.transaction(STORE, mode).objectStore(STORE);
+    }
+
+    function getAllTracks() {
+      return new Promise((resolve, reject) => {
+        const request = transaction().getAll();
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    function addTrack(track) {
+      return new Promise((resolve, reject) => {
+        const request = transaction("readwrite").add(track);
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    function deleteTrack(id) {
+      return new Promise((resolve, reject) => {
+        const request = transaction("readwrite").delete(id);
+        request.onsuccess = () => resolve();
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    function formatDate(timestamp) {
+      return new Intl.DateTimeFormat("de-DE", { day: "2-digit", month: "short", year: "numeric" }).format(new Date(timestamp));
+    }
+
+    function render(tracks) {
+      grid.innerHTML = "";
+      artists.forEach((artist, index) => {
+        const ownTracks = tracks.filter(track => track.artistId === artist.id).sort((a, b) => b.addedAt - a.addedAt);
+        const card = document.createElement("article");
+        card.className = "artist";
+        card.innerHTML = `
+          <div class="artist-head"><span class="artist-number">0${index + 1} / ARTIST</span><span class="dot"></span></div>
+          <h2>${artist.name}</h2>
+          <div class="style">${artist.style}</div>
+          <div class="track-list"></div>
+          <button class="add-btn" type="button"><span>＋</span> NEUEN RELEASE HOCHLADEN</button>
+          <input type="file" accept=".mp3,audio/mpeg,audio/mp3" multiple>
+        `;
+        const list = card.querySelector(".track-list");
+        if (!ownTracks.length) {
+          const empty = document.createElement("div");
+          empty.className = "empty";
+          empty.textContent = "Noch keine Releases — lade deinen ersten Track hoch.";
+          list.appendChild(empty);
+        } else {
+          ownTracks.forEach(track => {
+            const item = document.createElement("div");
+            item.className = "track";
+            const play = document.createElement("button");
+            play.className = "play";
+            play.type = "button";
+            play.textContent = "▶";
+            play.setAttribute("aria-label", `${track.title} abspielen`);
+            play.addEventListener("click", () => playTrack(track));
+            const info = document.createElement("div");
+            const title = document.createElement("div");
+            title.className = "track-name";
+            title.textContent = track.title;
+            const meta = document.createElement("div");
+            meta.className = "track-meta";
+            meta.textContent = formatDate(track.addedAt);
+            info.append(title, meta);
+            const remove = document.createElement("button");
+            remove.className = "remove";
+            remove.type = "button";
+            remove.textContent = "×";
+            remove.title = "Release löschen";
+            remove.addEventListener("click", async () => {
+              if (confirm(`„${track.title}“ wirklich löschen?`)) {
+                if (player.dataset.trackId === String(track.id)) {
+                  player.pause(); player.removeAttribute("src"); player.load();
+                  nowPlaying.textContent = "Noch kein Track ausgewählt";
+                }
+                await deleteTrack(track.id);
+                refresh();
+              }
+            });
+            item.append(play, info, remove);
+            list.appendChild(item);
+          });
+        }
+        const fileInput = card.querySelector('input[type="file"]');
+        card.querySelector(".add-btn").addEventListener("click", () => fileInput.click());
+        fileInput.addEventListener("change", async event => {
+          const files = Array.from(event.target.files || []);
+          for (const file of files) {
+            if (!file.type.startsWith("audio/") && !file.name.toLowerCase().endsWith(".mp3")) continue;
+            const title = file.name.replace(/\.mp3$/i, "").replace(/[_-]+/g, " ");
+            await addTrack({ artistId: artist.id, title, file, addedAt: Date.now() });
+          }
+          event.target.value = "";
+          refresh();
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    async function playTrack(track) {
+      if (activeUrl) URL.revokeObjectURL(activeUrl);
+      activeUrl = URL.createObjectURL(track.file);
+      player.src = activeUrl;
+      player.dataset.trackId = String(track.id);
+      nowPlaying.textContent = track.title;
+      try { await player.play(); } catch (_) { /* User can press play in the player controls. */ }
+    }
+
+    async function refresh() {
+      render(await getAllTracks());
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    (async function init() {
+      try {
+        db = await openDatabase();
+        await refresh();
+      } catch (error) {
+        grid.innerHTML = '<p style="color:#ff8b8b">Dein Browser unterstützt den lokalen Musikspeicher nicht. Bitte öffne die Seite in einem aktuellen Browser.</p>';
+        console.error(error);
+      }
+    })();
+  </script>
+</body>
+</html>
