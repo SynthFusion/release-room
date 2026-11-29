@@ -1,101 +1,447 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090a09">
-<meta name="description" content="RELEASE ROOM — Four artists. Different dimensions.">
-<title>RELEASE ROOM — Independent Sounds</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RELEASE ROOM</title>
+
 <style>
-:root{color-scheme:dark;--bg:#090a09;--panel:#121510;--line:#2a3026;--text:#f0f0e9;--muted:#92978a;--accent:#c6d69a;--mono:ui-monospace,monospace;--sans:Inter,system-ui,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;padding-bottom:120px;color:var(--text);background:radial-gradient(ellipse at 50% -10%,#93a66924,transparent 38rem),var(--bg);font-family:var(--sans)}
-.wrap{width:min(1160px,calc(100% - 44px));margin:auto}header{min-height:80px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.brand{font-size:14px;font-weight:800;letter-spacing:.25em}.brand span{color:var(--accent)}.brand i{font-style:normal;color:#666b60}.header-note,.eyebrow,.section-aside,.artist-number,.track-meta,.track-index,.footer,.player-kicker,.player-status{font-family:var(--mono);text-transform:uppercase;letter-spacing:.15em}
-.header-note{color:var(--muted);font-size:10px}.hero{text-align:center;padding:100px 0}
-.eyebrow{color:var(--accent);font-size:10px;letter-spacing:.22em}.dot{display:inline-block;width:6px;height:6px;margin-right:8px;border-radius:50%;background:var(--accent)}
-h1{margin:25px 0 22px;font-size:clamp(64px,12vw,140px);line-height:.8;font-weight:600;letter-spacing:-.095em}h1 span{color:transparent;-webkit-text-stroke:1px #aab19a}
-.hero-copy{color:#b4b6ac;font-size:clamp(14px,2vw,18px);line-height:1.8}.explore{display:inline-block;margin-top:24px;color:var(--accent);text-decoration:none;font:10px var(--mono);letter-spacing:.15em;text-transform:uppercase}
-.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}.section-head .eyebrow{margin-bottom:8px}.section-head h2{margin:0;font-size:clamp(28px,4vw,42px);font-weight:500;letter-spacing:-.06em}.section-aside{color:#777d70;text-align:right;font-size:9px;line-height:1.8}
-.artist-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-bottom:72px}
-.artist{padding:25px;border:1px solid var(--line);border-radius:5px;background:linear-gradient(145deg,#1a1e17e0,#0e100df7);min-width:0}
-.artist-top{display:flex;justify-content:space-between}.artist-number{color:#777d70;font-size:9px}.sigil{color:var(--accent);font-size:19px}
-.artist h3{margin:32px 0 5px;font-size:clamp(21px,3vw,28px);letter-spacing:-.045em}.style{margin:0;color:var(--muted);font:9px var(--mono);text-transform:uppercase;letter-spacing:.14em}
-.track-list{display:grid;gap:8px;margin-top:23px}.track{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:11px;padding:10px;border:1px solid #2a2e27;border-radius:3px;background:#ffffff04}
-.track.playing{border-color:#75835c}.play{width:32px;height:32px;border:1px solid #89976a;border-radius:50%;color:var(--accent);background:transparent;cursor:pointer}
-.track-title{font-size:12px;font-weight:600;overflow-wrap:anywhere}.track-meta{margin-top:4px;color:#858a7d;font-size:8px}.track-index{color:#70766a;font-size:9px}
-.empty,.status{margin:0;padding:16px 0 4px;border-top:1px solid var(--line);color:#858a7d;font-size:12px;line-height:1.7}.status{border:0;text-align:center;margin:10px 0 20px}
-footer{display:flex;justify-content:space-between;gap:18px;padding:25px 0 34px;border-top:1px solid var(--line);color:#777d70;font:9px var(--mono)}
-.player{position:fixed;z-index:5;inset:auto 0 0;border-top:1px solid #343a2e;background:#0b0d0af2;backdrop-filter:blur(18px)}.player-inner{display:flex;align-items:center;gap:28px;min-height:94px;padding:14px 0}
-.now{display:grid;gap:5px;min-width:220px;flex:1}.player-kicker{color:var(--accent);font-size:8px}.now strong{overflow:hidden;font-size:13px;text-overflow:ellipsis;white-space:nowrap}.player-status{color:#777d70;font-size:8px}audio{width:min(520px,55%);height:36px}
-@media(max-width:700px){.wrap{width:calc(100% - 32px)}.header-note{display:none}.hero{padding:78px 0}.artist-grid{grid-template-columns:1fr}.artist{padding:21px}.player-inner{display:grid;gap:10px}.now{min-width:0}audio{width:100%}body{padding-bottom:150px}footer{flex-direction:column}}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #080808;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  padding: 35px 6%;
+  border-bottom: 1px solid #222;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+.status {
+  color: #888;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 90px 6%;
+}
+
+.intro {
+  margin-bottom: 65px;
+}
+
+.intro h1 {
+  font-size: clamp(42px, 8vw, 85px);
+  letter-spacing: -4px;
+  line-height: 1;
+}
+
+.intro p {
+  color: #777;
+  margin-top: 20px;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.artists {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.artist {
+  background: #111;
+  border: 1px solid #252525;
+  padding: 30px;
+  min-height: 230px;
+  transition: .2s;
+}
+
+.artist:hover {
+  border-color: #777;
+}
+
+.artist h2 {
+  font-size: 23px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.artist .number {
+  color: #555;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.tracks {
+  margin-top: 25px;
+  border-top: 1px solid #292929;
+}
+
+.track {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 0;
+  border-bottom: 1px solid #252525;
+  gap: 10px;
+}
+
+.track-name {
+  font-size: 13px;
+  color: #bbb;
+  overflow-wrap: anywhere;
+}
+
+.play {
+  background: none;
+  border: 1px solid #555;
+  color: white;
+  padding: 7px 13px;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.play:hover, .upload:hover {
+  background: white;
+  color: black;
+}
+
+.upload {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 10px 15px;
+  border: 1px solid #444;
+  color: #aaa;
+  font-size: 10px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  background: transparent;
+}
+
+input[type=file] {
+  display: none;
+}
+
+.player {
+  position: sticky;
+  bottom: 0;
+  background: #151515;
+  border-top: 1px solid #333;
+  padding: 22px 6%;
+  z-index: 10;
+}
+
+.player-inner {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.now-playing {
+  color: #aaa;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+audio {
+  width: 100%;
+  height: 35px;
+  filter: invert(1);
+}
+
+.admin {
+  margin-top: 65px;
+  padding-top: 25px;
+  border-top: 1px solid #252525;
+}
+
+.admin h3 {
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.admin p {
+  color: #777;
+  font-size: 12px;
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+#token {
+  width: 100%;
+  max-width: 400px;
+  padding: 12px;
+  background: #111;
+  color: white;
+  border: 1px solid #333;
+}
+
+#message {
+  color: #aaa;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+footer {
+  padding: 35px 6%;
+  color: #555;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+@media(max-width: 650px) {
+  .artists {
+    grid-template-columns: 1fr;
+  }
+
+  main {
+    padding-top: 60px;
+  }
+
+  .artist {
+    padding: 23px;
+  }
+}
 </style>
 </head>
+
 <body>
-<header class="wrap"><div class="brand">N<span>Ø</span>IR <i>/</i> </div><div class="header-note">Independent sounds · Hidden frequencies</div></header>
-<main class="wrap">
-<section class="hero"><p class="eyebrow"><span class="dot"></span> Independent music platform</p><h1><br><span>ROOM</span></h1><p class="hero-copy">Four artists. Different dimensions.<br>One place to discover new sounds.</p><a class="explore" href="#artists">Explore the artists ↓</a></section>
-<section id="artists"><div class="section-head"><div><p class="eyebrow">The roster</p><h2>Sound worlds</h2></div><p class="section-aside">FOUR INDEPENDENT<br>ARTIST SPACES</p></div><p id="loadStatus" class="status">Loading music from GitHub…</p><div id="artistGrid" class="artist-grid" aria-live="polite"></div></section>
+
+<header>
+  <div class="logo">RELEASE ROOM.</div>
+  <div class="status">INDEPENDENT MUSIC PLATFORM</div>
+</header>
+
+<main>
+
+  <section class="intro">
+    <h1>THE<br>RELEASE ROOM.</h1>
+    <p>FOUR ARTISTS. ONE SPACE. NEW MUSIC.</p>
+  </section>
+
+  <section class="artists" id="artists"></section>
+
+  <section class="admin">
+    <h3>ADMIN / UPLOAD ACCESS</h3>
+    <p>
+      GitHub Personal Access Token eingeben, um MP3-Dateien
+      direkt in die Künstler-Ordner hochzuladen.
+      Der Token wird nicht gespeichert.
+    </p>
+    <input id="token" type="password"
+      placeholder="GitHub Token eingeben">
+    <div id="message"></div>
+  </section>
+
 </main>
-<footer class="wrap"><span>© <span id="year"></span> RELEASE ROOM</span><span>Beyond genres · United by sound</span></footer>
-<div class="player"><div class="player-inner wrap"><div class="now"><span class="player-kicker">Now playing</span><strong id="nowPlaying">Choose a track to begin</strong><span class="player-status" id="playerStatus">RELEASE ROOM PLAYER</span></div><audio id="audioPlayer" controls preload="none"></audio></div></div>
+
+<section class="player">
+  <div class="player-inner">
+    <div class="now-playing" id="nowPlaying">
+      NOW PLAYING — SELECT A TRACK
+    </div>
+    <audio id="audio" controls preload="none"></audio>
+  </div>
+</section>
+
+<footer>
+  RELEASE ROOM © 2026 — ALL RIGHTS RESERVED
+</footer>
+
 <script>
-/*
-  MUSIK HOCHLADEN:
-  MP3-Datei einfach in Audio1, Audio2, Audio3 oder Audio4 hochladen.
-  Die Website liest die Ordner bei jedem Seitenaufruf automatisch aus.
-  Künstlernamen und Musikrichtungen unten im ARTISTS-Array anpassen.
-*/
-const GITHUB_OWNER="SynthFusion", GITHUB_REPO="release-room", GITHUB_BRANCH="main";
-const ARTISTS=[
- {folder:"Audio1",name:"ARTIST ONE",style:"Electronic / House",symbol:"◈"},
- {folder:"Audio2",name:"ARTIST TWO",style:"Ambient / Experimental",symbol:"✳"},
- {folder:"Audio3",name:"ARTIST THREE",style:"Hip-Hop / Beats",symbol:"⟡"},
- {folder:"Audio4",name:"ARTIST FOUR",style:"Alternative / Electronica",symbol:"⌁"}
+
+// GITHUB EINSTELLUNGEN
+const USER = "DEIN-GITHUB-USERNAME";
+const REPO = "release-room";
+const BRANCH = "main";
+
+// VIER KÜNSTLER
+const artists = [
+  { name: "Artist One", folder: "artist-1" },
+  { name: "Artist Two", folder: "artist-2" },
+  { name: "Artist Three", folder: "artist-3" },
+  { name: "Artist Four", folder: "artist-4" }
 ];
-const grid=document.getElementById("artistGrid"),status=document.getElementById("loadStatus");
-const audio=document.getElementById("audioPlayer"),now=document.getElementById("nowPlaying"),playerStatus=document.getElementById("playerStatus");
-let activeButton=null;document.getElementById("year").textContent=new Date().getFullYear();
-function node(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
-function titleFromFile(name){return name.replace(/\.[^.]+$/,"").replace(/[_-]+/g," ").replace(/\s+/g," ").trim()}
-async function readFolder(folder){
- const endpoint=`https://api.github.com/repos/${encodeURIComponent(GITHUB_OWNER)}/${encodeURIComponent(GITHUB_REPO)}/contents/${encodeURIComponent(folder)}?ref=${encodeURIComponent(GITHUB_BRANCH)}`;
- const response=await fetch(endpoint,{headers:{"Accept":"application/vnd.github+json"},cache:"no-store"});
- if(response.status===404)return [];
- if(response.status===403)throw new Error("GitHub-API-Limit erreicht. Bitte später erneut laden.");
- if(!response.ok)throw new Error(`GitHub-Fehler ${response.status} beim Ordner ${folder}.`);
- const files=await response.json();if(!Array.isArray(files))return [];
- return files.filter(f=>f.type==="file"&&/\.(mp3|m4a|ogg|wav|aac)$/i.test(f.name))
-  .map(f=>({title:titleFromFile(f.name),url:f.download_url,name:f.name}))
-  .sort((a,b)=>a.name.localeCompare(b.name,"de",{numeric:true,sensitivity:"base"}));
+
+const container = document.getElementById("artists");
+const audio = document.getElementById("audio");
+const message = document.getElementById("message");
+
+function api(path) {
+  return `https://api.github.com/repos/${USER}/${REPO}/contents/${path}`;
 }
-function playTrack(track,artist,button,row){
- if(activeButton){activeButton.textContent="▶";activeButton.closest(".track")?.classList.remove("playing")}
- if(audio.src===track.url&&!audio.paused){audio.pause();button.textContent="▶";row.classList.remove("playing");playerStatus.textContent="PAUSED";activeButton=null;return}
- audio.src=track.url;now.textContent=`${track.title} — ${artist.name}`;playerStatus.textContent="LOADING TRACK";button.textContent="Ⅱ";row.classList.add("playing");activeButton=button;
- audio.play().then(()=>playerStatus.textContent="NOW PLAYING").catch(()=>playerStatus.textContent="Bitte Play im Player drücken");
+
+function playTrack(url, name) {
+  audio.src = url;
+  audio.play();
+  document.getElementById("nowPlaying").textContent =
+    "NOW PLAYING — " + name.toUpperCase();
 }
-function renderArtist(artist,index,tracks){
- const card=node("article","artist"),top=node("div","artist-top");
- top.append(node("span","artist-number",`ARTIST / 0${index+1}`),node("span","sigil",artist.symbol));
- const list=node("div","track-list");
- if(!tracks.length)list.append(node("p","empty",`Noch keine Musik in ${artist.folder}. Lade MP3-Dateien in diesen Ordner hoch.`));
- tracks.forEach((track,i)=>{
-  const row=node("div","track"),button=node("button","play","▶"),info=node("div");
-  button.type="button";button.setAttribute("aria-label",`Play ${track.title}`);
-  button.addEventListener("click",()=>playTrack(track,artist,button,row));
-  info.append(node("div","track-title",track.title),node("div","track-meta","AUDIO RELEASE"));
-  row.append(button,info,node("span","track-index",String(i+1).padStart(2,"0")));list.append(row);
- });
- card.append(top,node("h3","",artist.name),node("p","style",artist.style),list);return card;
+
+async function loadArtists() {
+  container.innerHTML = "";
+
+  for (let i = 0; i < artists.length; i++) {
+    const artist = artists[i];
+
+    const card = document.createElement("div");
+    card.className = "artist";
+
+    card.innerHTML = `
+      <div class="number">ARTIST 0${i + 1}</div>
+      <h2>${artist.name}</h2>
+      <div class="tracks" id="tracks-${i}">Loading tracks...</div>
+
+      <label class="upload" for="upload-${i}">
+        + UPLOAD MP3
+      </label>
+      <input type="file" id="upload-${i}" accept=".mp3,audio/mpeg">
+    `;
+
+    container.appendChild(card);
+
+    document.getElementById(`upload-${i}`).addEventListener(
+      "change", event => uploadTrack(event, artist)
+    );
+
+    loadTracks(artist, i);
+  }
 }
-audio.addEventListener("pause",()=>{if(activeButton)activeButton.textContent="▶"});
-audio.addEventListener("play",()=>{if(activeButton)activeButton.textContent="Ⅱ"});
-audio.addEventListener("ended",()=>{if(activeButton){activeButton.textContent="▶";activeButton.closest(".track")?.classList.remove("playing")}activeButton=null;playerStatus.textContent="TRACK FINISHED"});
-async function init(){
- try{
-  const cards=await Promise.all(ARTISTS.map(async(a,i)=>renderArtist(a,i,await readFolder(a.folder))));
-  grid.replaceChildren(...cards);status.textContent="MUSIC LIBRARY · AUTOMATICALLY LOADED FROM GITHUB";
- }catch(err){console.error(err);status.textContent=err.message||"Musik konnte nicht geladen werden.";grid.replaceChildren()}
+
+async function loadTracks(artist, index) {
+  const list = document.getElementById(`tracks-${index}`);
+
+  try {
+    const response = await fetch(api("audio/" + artist.folder));
+
+    if (!response.ok) throw new Error("No tracks");
+
+    const files = await response.json();
+
+    const mp3s = files.filter(file =>
+      file.type === "file" && file.name.toLowerCase().endsWith(".mp3")
+    );
+
+    list.innerHTML = "";
+
+    if (!mp3s.length) {
+      list.textContent = "NO RELEASES YET";
+      return;
+    }
+
+    mp3s.forEach(file => {
+      const row = document.createElement("div");
+      row.className = "track";
+
+      const name = document.createElement("span");
+      name.className = "track-name";
+      name.textContent = file.name.replace(/\.mp3$/i, "");
+
+      const button = document.createElement("button");
+      button.className = "play";
+      button.textContent = "PLAY ▶";
+
+      button.onclick = () =>
+        playTrack(file.download_url, file.name);
+
+      row.append(name, button);
+      list.appendChild(row);
+    });
+
+  } catch {
+    list.textContent = "NO RELEASES YET";
+  }
 }
-init();
+
+async function uploadTrack(event, artist) {
+  const file = event.target.files[0];
+  const token = document.getElementById("token").value;
+
+  if (!file) return;
+
+  if (!token) {
+    message.textContent = "Bitte zuerst GitHub Token eingeben.";
+    event.target.value = "";
+    return;
+  }
+
+  if (!file.name.toLowerCase().endsWith(".mp3")) {
+    message.textContent = "Nur MP3-Dateien erlaubt.";
+    event.target.value = "";
+    return;
+  }
+
+  message.textContent = "Uploading...";
+
+  try {
+    const base64 = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+
+      reader.onload = () =>
+        resolve(reader.result.split(",")[1]);
+
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+
+    const filename = file.name.replace(/[\/\\]/g, "_");
+    const path = "audio/" + artist.folder + "/" + filename;
+
+    const response = await fetch(api(path), {
+      method: "PUT",
+      headers: {
+        "Authorization": "Bearer " + token,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: "Upload MP3: " + filename,
+        content: base64,
+        branch: BRANCH
+      })
+    });
+
+    if (!response.ok) {
+      const error = await response.json();
+      throw new Error(error.message || "Upload fehlgeschlagen");
+    }
+
+    message.textContent = "MP3 erfolgreich hochgeladen!";
+    loadArtists();
+
+  } catch (error) {
+    message.textContent = "Fehler: " + error.message;
+  }
+
+  event.target.value = "";
+}
+
+loadArtists();
+
 </script>
-</body></html>
+
+</body>
+</html>
