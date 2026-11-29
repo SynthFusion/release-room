@@ -32,7 +32,7 @@ footer{display:flex;justify-content:space-between;gap:18px;padding:25px 0 34px;b
 <body>
 <header class="wrap"><div class="brand">N<span>Ø</span>IR <i>/</i> </div><div class="header-note">Independent sounds · Hidden frequencies</div></header>
 <main class="wrap">
-<section class="hero"><p class="eyebrow"><span class="dot"></span> Independent music platform</p><h1>RELEASE<br><span>ROOM</span></h1><p class="hero-copy">Four artists. Different dimensions.<br>One place to discover new sounds.</p><a class="explore" href="#artists">Explore the artists ↓</a></section>
+<section class="hero"><p class="eyebrow"><span class="dot"></span> Independent music platform</p><h1><br><span>ROOM</span></h1><p class="hero-copy">Four artists. Different dimensions.<br>One place to discover new sounds.</p><a class="explore" href="#artists">Explore the artists ↓</a></section>
 <section id="artists"><div class="section-head"><div><p class="eyebrow">The roster</p><h2>Sound worlds</h2></div><p class="section-aside">FOUR INDEPENDENT<br>ARTIST SPACES</p></div><p id="loadStatus" class="status">Loading music from GitHub…</p><div id="artistGrid" class="artist-grid" aria-live="polite"></div></section>
 </main>
 <footer class="wrap"><span>© <span id="year"></span> RELEASE ROOM</span><span>Beyond genres · United by sound</span></footer>
@@ -44,7 +44,7 @@ footer{display:flex;justify-content:space-between;gap:18px;padding:25px 0 34px;b
   Die Website liest die Ordner bei jedem Seitenaufruf automatisch aus.
   Künstlernamen und Musikrichtungen unten im ARTISTS-Array anpassen.
 */
-const GITHUB_OWNER="nn", GITHUB_REPO="release-room", GITHUB_BRANCH="main";
+const GITHUB_OWNER="SynthFusion", GITHUB_REPO="release-room", GITHUB_BRANCH="main";
 const ARTISTS=[
  {folder:"Audio1",name:"ARTIST ONE",style:"Electronic / House",symbol:"◈"},
  {folder:"Audio2",name:"ARTIST TWO",style:"Ambient / Experimental",symbol:"✳"},
