@@ -1,0 +1,475 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RELEASE ROOM® — Independent Music</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #080808;
+  --panel: #101010;
+  --line: #242424;
+  --muted: #777;
+  --white: #f5f5f2;
+  --accent: #d7ff54;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Space Grotesk', sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  height: 85px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.header-right {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+main {
+  max-width: 1250px;
+  margin: auto;
+  padding: 110px 7% 130px;
+}
+
+.topline {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(65px, 12vw, 145px);
+  font-weight: 700;
+  letter-spacing: -9px;
+  line-height: .78;
+  text-transform: uppercase;
+}
+
+.hero h1 span {
+  color: var(--accent);
+}
+
+.subtitle {
+  margin-top: 40px;
+  font: 11px 'DM Mono', monospace;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 100px 0 25px;
+  padding-bottom: 17px;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-head h2 {
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 500;
+}
+
+.section-head span {
+  color: var(--muted);
+  font: 10px 'DM Mono', monospace;
+}
+
+.artists {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.artist {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 30px;
+  min-height: 225px;
+  transition: .3s;
+  animation: appear .7s ease both;
+}
+
+.artist:hover {
+  border-color: #555;
+  transform: translateY(-3px);
+}
+
+.artist-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+}
+
+.artist-number {
+  color: var(--accent);
+  font: 11px 'DM Mono', monospace;
+}
+
+.artist-label {
+  color: #555;
+  font: 9px 'DM Mono', monospace;
+  letter-spacing: 2px;
+}
+
+.artist h3 {
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 600;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+  margin-bottom: 23px;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-top: 1px solid var(--line);
+  padding: 15px 0;
+}
+
+.track-name {
+  font-size: 12px;
+  color: #aaa;
+  overflow-wrap: anywhere;
+}
+
+.track button {
+  background: transparent;
+  border: 1px solid #444;
+  color: white;
+  padding: 9px 13px;
+  font: 10px 'DM Mono', monospace;
+  cursor: pointer;
+  transition: .2s;
+  white-space: nowrap;
+}
+
+.track button:hover,
+.track button.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: black;
+}
+
+.empty {
+  color: #555;
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 1px;
+  padding: 15px 0;
+}
+
+.footer-info {
+  margin-top: 100px;
+  border-top: 1px solid var(--line);
+  padding-top: 25px;
+  display: flex;
+  justify-content: space-between;
+  color: #555;
+  font: 9px 'DM Mono', monospace;
+  letter-spacing: 2px;
+}
+
+.player {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  background: rgba(13,13,13,.96);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid #333;
+  padding: 19px 7%;
+}
+
+.player-inner {
+  max-width: 1250px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.player-label {
+  color: var(--accent);
+  font: 9px 'DM Mono', monospace;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+#nowPlaying {
+  font-size: 13px;
+  color: white;
+  overflow-wrap: anywhere;
+}
+
+audio {
+  width: 100%;
+  height: 35px;
+  accent-color: var(--accent);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(max-width: 650px) {
+  header {
+    height: 70px;
+  }
+
+  .header-right {
+    font-size: 8px;
+  }
+
+  main {
+    padding-top: 75px;
+  }
+
+  .hero h1 {
+    letter-spacing: -5px;
+  }
+
+  .artists {
+    grid-template-columns: 1fr;
+  }
+
+  .artist {
+    padding: 25px;
+  }
+
+  .section-head {
+    margin-top: 75px;
+  }
+
+  .player-inner {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .footer-info {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">RELEASE<span>.</span>ROOM</div>
+  <div class="header-right">INDEPENDENT MUSIC / 001</div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="topline">
+      <span>EST. 2026</span>
+      <span>INDEPENDENT SOUND CULTURE</span>
+    </div>
+
+    <h1>RELEASE<br><span>ROOM.</span></h1>
+
+    <p class="subtitle">
+      FOUR ARTISTS. ONE SPACE. UNFILTERED MUSIC.
+    </p>
+  </section>
+
+  <div class="section-head">
+    <h2>THE ARTISTS</h2>
+    <span>01 — 04 / ROSTER</span>
+  </div>
+
+  <section class="artists" id="artists"></section>
+
+  <div class="footer-info">
+    <span>RELEASE ROOM®</span>
+    <span>INDEPENDENT BY NATURE.</span>
+    <span>© 2026</span>
+  </div>
+
+</main>
+
+<section class="player">
+  <div class="player-inner">
+    <div>
+      <div class="player-label">NOW PLAYING</div>
+      <div id="nowPlaying">SELECT A TRACK</div>
+    </div>
+
+    <audio id="audio" controls preload="none"></audio>
+  </div>
+</section>
+
+<script>
+
+// GITHUB
+const USER = "SynthFusion";
+const REPO = "release-room";
+const BRANCH = "main";
+
+// ARTISTS
+const artists = [
+  { name: "Artist One", folder: "artist-1" },
+  { name: "Artist Two", folder: "artist-2" },
+  { name: "Artist Three", folder: "artist-3" },
+  { name: "Artist Four", folder: "artist-4" }
+];
+
+const container = document.getElementById("artists");
+const audio = document.getElementById("audio");
+
+// PLAYER
+function playTrack(url, name, button) {
+  audio.src = url;
+  audio.play();
+
+  document.getElementById("nowPlaying").textContent = name;
+
+  document.querySelectorAll(".track button")
+    .forEach(b => b.classList.remove("active"));
+
+  button.classList.add("active");
+}
+
+// ARTISTS
+async function loadArtists() {
+
+  for (let i = 0; i < artists.length; i++) {
+
+    const artist = artists[i];
+
+    const card = document.createElement("article");
+    card.className = "artist";
+
+    card.innerHTML = `
+      <div class="artist-top">
+        <span class="artist-number">0${i + 1} / ARTIST</span>
+        <span class="artist-label">RELEASE ROOM</span>
+      </div>
+
+      <h3>${artist.name}</h3>
+
+      <div id="tracks-${i}">
+        <p class="empty">LOADING RELEASES...</p>
+      </div>
+    `;
+
+    container.appendChild(card);
+
+    loadTracks(artist, i);
+  }
+}
+
+// TRACKS AUS GITHUB
+async function loadTracks(artist, index) {
+
+  const list = document.getElementById("tracks-" + index);
+
+  const url =
+    `https://api.github.com/repos/${USER}/${REPO}/contents/audio/${artist.folder}?ref=${BRANCH}`;
+
+  try {
+
+    const response = await fetch(url);
+
+    if (!response.ok) throw new Error();
+
+    const files = await response.json();
+
+    const tracks = files.filter(file =>
+      file.type === "file" &&
+      file.name.toLowerCase().endsWith(".mp3")
+    );
+
+    tracks.sort((a, b) => a.name.localeCompare(b.name));
+
+    list.innerHTML = "";
+
+    if (!tracks.length) {
+      list.innerHTML =
+        '<p class="empty">NO RELEASES YET</p>';
+      return;
+    }
+
+    tracks.forEach(file => {
+
+      const row = document.createElement("div");
+      row.className = "track";
+
+      const name = document.createElement("span");
+      name.className = "track-name";
+      name.textContent = file.name.replace(/\.mp3$/i, "");
+
+      const button = document.createElement("button");
+      button.textContent = "PLAY ↗";
+
+      button.onclick = () =>
+        playTrack(file.download_url, file.name, button);
+
+      row.append(name, button);
+      list.appendChild(row);
+    });
+
+  } catch (error) {
+
+    list.innerHTML =
+      '<p class="empty">UNABLE TO LOAD TRACKS</p>';
+
+    console.error("GitHub API error:", error);
+
+  }
+}
+
+loadArtists();
+
+</script>
+
+</body>
+</html>
