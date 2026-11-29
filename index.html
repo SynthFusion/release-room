@@ -3,144 +3,107 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RELEASE ROOM</title>
 
 <style>
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
 body {
   background: #080808;
   color: #fff;
-  font-family: Arial, Helvetica, sans-serif;
-  min-height: 100vh;
+  font-family: Arial, sans-serif;
 }
 
 header {
-  padding: 35px 6%;
+  padding: 35px 7%;
   border-bottom: 1px solid #222;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  font-size: 23px;
-  font-weight: 900;
-  letter-spacing: 4px;
-}
-
-.status {
-  color: #888;
-  font-size: 11px;
-  letter-spacing: 2px;
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 5px;
 }
 
 main {
   max-width: 1100px;
   margin: auto;
-  padding: 90px 6%;
+  padding: 90px 7%;
 }
 
-.intro {
-  margin-bottom: 65px;
+h1 {
+  font-size: clamp(45px, 9vw, 90px);
+  letter-spacing: -5px;
+  line-height: .95;
 }
 
-.intro h1 {
-  font-size: clamp(42px, 8vw, 85px);
-  letter-spacing: -4px;
-  line-height: 1;
-}
-
-.intro p {
+.subtitle {
   color: #777;
   margin-top: 20px;
-  font-size: 13px;
-  letter-spacing: 2px;
+  font-size: 11px;
+  letter-spacing: 3px;
 }
 
 .artists {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 20px;
+  margin-top: 75px;
 }
 
 .artist {
   background: #111;
-  border: 1px solid #252525;
+  border: 1px solid #292929;
   padding: 30px;
-  min-height: 230px;
-  transition: .2s;
-}
-
-.artist:hover {
-  border-color: #777;
+  min-height: 200px;
 }
 
 .artist h2 {
-  font-size: 23px;
-  margin-bottom: 8px;
+  font-size: 22px;
   text-transform: uppercase;
 }
 
-.artist .number {
-  color: #555;
-  font-size: 11px;
+.artist small {
+  display: block;
+  color: #666;
+  margin-bottom: 25px;
   letter-spacing: 2px;
-}
-
-.tracks {
-  margin-top: 25px;
-  border-top: 1px solid #292929;
 }
 
 .track {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 13px 0;
-  border-bottom: 1px solid #252525;
-  gap: 10px;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid #292929;
 }
 
-.track-name {
+.track span {
   font-size: 13px;
   color: #bbb;
   overflow-wrap: anywhere;
 }
 
-.play {
-  background: none;
-  border: 1px solid #555;
+.track button {
+  background: transparent;
   color: white;
-  padding: 7px 13px;
+  border: 1px solid #555;
+  padding: 8px 13px;
   cursor: pointer;
-  font-size: 11px;
 }
 
-.play:hover, .upload:hover {
+.track button:hover {
   background: white;
   color: black;
 }
 
-.upload {
-  display: inline-block;
-  margin-top: 22px;
-  padding: 10px 15px;
-  border: 1px solid #444;
-  color: #aaa;
-  font-size: 10px;
-  letter-spacing: 2px;
-  cursor: pointer;
-  background: transparent;
-}
-
-input[type=file] {
-  display: none;
+.empty {
+  color: #555;
+  font-size: 12px;
+  padding: 15px 0;
 }
 
 .player {
@@ -148,8 +111,7 @@ input[type=file] {
   bottom: 0;
   background: #151515;
   border-top: 1px solid #333;
-  padding: 22px 6%;
-  z-index: 10;
+  padding: 20px 7%;
 }
 
 .player-inner {
@@ -157,9 +119,9 @@ input[type=file] {
   margin: auto;
 }
 
-.now-playing {
+#nowPlaying {
   color: #aaa;
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: 2px;
   margin-bottom: 12px;
 }
@@ -170,46 +132,12 @@ audio {
   filter: invert(1);
 }
 
-.admin {
-  margin-top: 65px;
-  padding-top: 25px;
-  border-top: 1px solid #252525;
-}
-
-.admin h3 {
-  font-size: 12px;
-  letter-spacing: 2px;
-  margin-bottom: 12px;
-}
-
-.admin p {
-  color: #777;
-  font-size: 12px;
-  line-height: 1.7;
-  margin-bottom: 12px;
-}
-
-#token {
-  width: 100%;
-  max-width: 400px;
-  padding: 12px;
-  background: #111;
-  color: white;
-  border: 1px solid #333;
-}
-
-#message {
-  color: #aaa;
-  font-size: 12px;
-  margin-top: 12px;
-}
-
 footer {
-  padding: 35px 6%;
+  text-align: center;
+  padding: 40px;
   color: #555;
   font-size: 10px;
   letter-spacing: 3px;
-  text-align: center;
 }
 
 @media(max-width: 650px) {
@@ -220,65 +148,37 @@ footer {
   main {
     padding-top: 60px;
   }
-
-  .artist {
-    padding: 23px;
-  }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <div class="logo">RELEASE ROOM.</div>
-  <div class="status">INDEPENDENT MUSIC PLATFORM</div>
-</header>
+<header>RELEASE ROOM.</header>
 
 <main>
 
-  <section class="intro">
-    <h1>THE<br>RELEASE ROOM.</h1>
-    <p>FOUR ARTISTS. ONE SPACE. NEW MUSIC.</p>
-  </section>
+  <h1>THE<br>RELEASE ROOM.</h1>
+  <p class="subtitle">FOUR ARTISTS. ONE SPACE. NEW MUSIC.</p>
 
   <section class="artists" id="artists"></section>
-
-  <section class="admin">
-    <h3>ADMIN / UPLOAD ACCESS</h3>
-    <p>
-      GitHub Personal Access Token eingeben, um MP3-Dateien
-      direkt in die Künstler-Ordner hochzuladen.
-      Der Token wird nicht gespeichert.
-    </p>
-    <input id="token" type="password"
-      placeholder="GitHub Token eingeben">
-    <div id="message"></div>
-  </section>
 
 </main>
 
 <section class="player">
   <div class="player-inner">
-    <div class="now-playing" id="nowPlaying">
-      NOW PLAYING — SELECT A TRACK
-    </div>
+    <div id="nowPlaying">NOW PLAYING — SELECT A TRACK</div>
     <audio id="audio" controls preload="none"></audio>
   </div>
 </section>
 
 <footer>
-  RELEASE ROOM © 2026 — ALL RIGHTS RESERVED
+  RELEASE ROOM © 2026
 </footer>
 
 <script>
 
-// GITHUB EINSTELLUNGEN
-const USER = "DEIN-GITHUB-USERNAME";
-const REPO = "release-room";
-const BRANCH = "main";
-
-// VIER KÜNSTLER
+// ARTISTS
 const artists = [
   { name: "Artist One", folder: "artist-1" },
   { name: "Artist Two", folder: "artist-2" },
@@ -286,157 +186,103 @@ const artists = [
   { name: "Artist Four", folder: "artist-4" }
 ];
 
+// GITHUB
+const USER = "DEIN-GITHUB-USERNAME";
+const REPO = "release-room";
+const BRANCH = "main";
+
 const container = document.getElementById("artists");
 const audio = document.getElementById("audio");
-const message = document.getElementById("message");
 
-function api(path) {
-  return `https://api.github.com/repos/${USER}/${REPO}/contents/${path}`;
-}
-
+// PLAYER
 function playTrack(url, name) {
   audio.src = url;
   audio.play();
+
   document.getElementById("nowPlaying").textContent =
     "NOW PLAYING — " + name.toUpperCase();
 }
 
+// ARTISTS LADEN
 async function loadArtists() {
-  container.innerHTML = "";
 
   for (let i = 0; i < artists.length; i++) {
+
     const artist = artists[i];
 
     const card = document.createElement("div");
     card.className = "artist";
 
     card.innerHTML = `
-      <div class="number">ARTIST 0${i + 1}</div>
+      <small>ARTIST 0${i + 1}</small>
       <h2>${artist.name}</h2>
-      <div class="tracks" id="tracks-${i}">Loading tracks...</div>
-
-      <label class="upload" for="upload-${i}">
-        + UPLOAD MP3
-      </label>
-      <input type="file" id="upload-${i}" accept=".mp3,audio/mpeg">
+      <div id="tracks-${i}">
+        <p class="empty">LOADING...</p>
+      </div>
     `;
 
     container.appendChild(card);
-
-    document.getElementById(`upload-${i}`).addEventListener(
-      "change", event => uploadTrack(event, artist)
-    );
 
     loadTracks(artist, i);
   }
 }
 
+// MP3 DATEIEN AUS GITHUB LADEN
 async function loadTracks(artist, index) {
-  const list = document.getElementById(`tracks-${index}`);
+
+  const list = document.getElementById("tracks-" + index);
+
+  const url =
+    `https://api.github.com/repos/${USER}/${REPO}/contents/audio/${artist.folder}?ref=${BRANCH}`;
 
   try {
-    const response = await fetch(api("audio/" + artist.folder));
 
-    if (!response.ok) throw new Error("No tracks");
+    const response = await fetch(url);
+
+    if (!response.ok) throw new Error();
 
     const files = await response.json();
 
-    const mp3s = files.filter(file =>
-      file.type === "file" && file.name.toLowerCase().endsWith(".mp3")
+    const tracks = files.filter(file =>
+      file.type === "file" &&
+      file.name.toLowerCase().endsWith(".mp3")
     );
 
     list.innerHTML = "";
 
-    if (!mp3s.length) {
-      list.textContent = "NO RELEASES YET";
+    if (tracks.length === 0) {
+      list.innerHTML = '<p class="empty">NO RELEASES YET</p>';
       return;
     }
 
-    mp3s.forEach(file => {
+    tracks.sort((a, b) => a.name.localeCompare(b.name));
+
+    tracks.forEach(file => {
+
       const row = document.createElement("div");
       row.className = "track";
 
       const name = document.createElement("span");
-      name.className = "track-name";
       name.textContent = file.name.replace(/\.mp3$/i, "");
 
       const button = document.createElement("button");
-      button.className = "play";
       button.textContent = "PLAY ▶";
 
       button.onclick = () =>
         playTrack(file.download_url, file.name);
 
-      row.append(name, button);
+      row.appendChild(name);
+      row.appendChild(button);
+
       list.appendChild(row);
     });
 
   } catch {
-    list.textContent = "NO RELEASES YET";
+
+    list.innerHTML =
+      '<p class="empty">NO TRACKS FOUND</p>';
+
   }
-}
-
-async function uploadTrack(event, artist) {
-  const file = event.target.files[0];
-  const token = document.getElementById("token").value;
-
-  if (!file) return;
-
-  if (!token) {
-    message.textContent = "Bitte zuerst GitHub Token eingeben.";
-    event.target.value = "";
-    return;
-  }
-
-  if (!file.name.toLowerCase().endsWith(".mp3")) {
-    message.textContent = "Nur MP3-Dateien erlaubt.";
-    event.target.value = "";
-    return;
-  }
-
-  message.textContent = "Uploading...";
-
-  try {
-    const base64 = await new Promise((resolve, reject) => {
-      const reader = new FileReader();
-
-      reader.onload = () =>
-        resolve(reader.result.split(",")[1]);
-
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
-    });
-
-    const filename = file.name.replace(/[\/\\]/g, "_");
-    const path = "audio/" + artist.folder + "/" + filename;
-
-    const response = await fetch(api(path), {
-      method: "PUT",
-      headers: {
-        "Authorization": "Bearer " + token,
-        "Accept": "application/vnd.github+json",
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        message: "Upload MP3: " + filename,
-        content: base64,
-        branch: BRANCH
-      })
-    });
-
-    if (!response.ok) {
-      const error = await response.json();
-      throw new Error(error.message || "Upload fehlgeschlagen");
-    }
-
-    message.textContent = "MP3 erfolgreich hochgeladen!";
-    loadArtists();
-
-  } catch (error) {
-    message.textContent = "Fehler: " + error.message;
-  }
-
-  event.target.value = "";
 }
 
 loadArtists();
