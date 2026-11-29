@@ -36,7 +36,7 @@ footer{display:flex;justify-content:space-between;gap:18px;padding:25px 0 34px;b
 <section id="artists"><div class="section-head"><div><p class="eyebrow">The roster</p><h2>Sound worlds</h2></div><p class="section-aside">FOUR INDEPENDENT<br>ARTIST SPACES</p></div><p id="loadStatus" class="status">Loading music from GitHub…</p><div id="artistGrid" class="artist-grid" aria-live="polite"></div></section>
 </main>
 <footer class="wrap"><span>© <span id="year"></span> RELEASE ROOM</span><span>Beyond genres · United by sound</span></footer>
-<div class="player"><div class="player-inner wrap"><div class="now"><span class="player-kicker">Now playing</span><strong id="nowPlaying">Choose a track to begin</strong><span class="player-status" id="playerStatus">RELEASE ROOM PLAYER</span></div><audio id="audioPlayer" controls preload="none"></audio></div></div>
+<div class="player"><div class="player-ier wrap"><div class="now"><span class="player-kicker">Now playing</span><strong id="nowPlaying">Choose a track to begin</strong><span class="player-status" id="playerStatus">RELEASE ROOM PLAYER</span></div><audio id="audioPlayer" controls preload="none"></audio></div></div>
 <script>
 /*
   MUSIK HOCHLADEN:
@@ -44,7 +44,7 @@ footer{display:flex;justify-content:space-between;gap:18px;padding:25px 0 34px;b
   Die Website liest die Ordner bei jedem Seitenaufruf automatisch aus.
   Künstlernamen und Musikrichtungen unten im ARTISTS-Array anpassen.
 */
-const GITHUB_OWNER="nn", GITHUB_REPO="release-room", GITHUB_BRANCH="main";
+const GITHUB_OWNER="Synthfusion", GITHUB_REPO="release-room", GITHUB_BRANCH="main";
 const ARTISTS=[
  {folder:"Audio1",name:"ARTIST ONE",style:"Electronic / House",symbol:"◈"},
  {folder:"Audio2",name:"ARTIST TWO",style:"Ambient / Experimental",symbol:"✳"},
@@ -94,7 +94,7 @@ async function init(){
  try{
   const cards=await Promise.all(ARTISTS.map(async(a,i)=>renderArtist(a,i,await readFolder(a.folder))));
   grid.replaceChildren(...cards);status.textContent="MUSIC LIBRARY · AUTOMATICALLY LOADED FROM GITHUB";
- }catch(err){console.error(err);status.textContent=err.message||"Musik konnte nicht geladen werden.";grid.replaceChildren()}
+ }catch(err){console.error(err);status.textContent=err.message||"Musik kote nicht geladen werden.";grid.replaceChildren()}
 }
 init();
 </script>
